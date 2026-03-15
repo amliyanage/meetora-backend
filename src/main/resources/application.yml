@@ -1,0 +1,13 @@
+server:
+  port: 8080
+
+spring:
+  config:
+    import: optional:file:.env[.properties]
+
+  application:
+    name: meetora-backend
+
+  mongodb:
+    uri: ${MONGO_URI}
+    database: meetora
