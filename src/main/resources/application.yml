@@ -4,10 +4,26 @@ server:
 spring:
   config:
     import: optional:file:.env[.properties]
-
   application:
-    name: meetora-backend
+    name: video-meet-backend
 
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: ${MAIL_USERNAME}
+    password: ${MAIL_PASSWORD}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
   mongodb:
     uri: ${MONGO_URI}
-    database: meetora
+    database: videomeetdb
+    auto-index-creation: false
+
+jwt:
+  secret: ${JWT_SECRET}
+  access-token-expiry: 900000
+  refresh-token-expiry: 604800000
